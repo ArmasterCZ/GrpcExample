@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+option csharp_namespace = "ProtoNamespace";
+
+import "google/api/annotations.proto";
+
+package greet;
+
+service Greeter {
+  rpc GetHelloModel (HelloRequest) returns (HelloReply)
+    {
+ 	  option (google.api.http) = {get: "/Greeter/SayHello"}; //get to allow json
+    };
+  rpc GetHelloStrIn (stream HelloRequest) returns (HelloReply);
+  rpc GetHelloStrInOut (stream HelloRequest) returns (stream HelloReply);
+}
+
+// The request message
+message HelloRequest {
+  string name = 1;
+  bool valid = 2;
+}
+
+// The response message
+message HelloReply {
+  string message = 1;
+  bool valid = 2;
+}
